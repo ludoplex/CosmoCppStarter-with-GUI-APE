@@ -48,6 +48,18 @@ cmake --build build/standalone
 ./build/standalone/Greeter --help
 ```
 
+### Build the standalone target as an Actually Portable Executable
+
+The toolchain file uses cosmocc 5.0.0 from `.cosmocc/5.0.0`, which it fetches with
+`scripts/download-cosmocc.sh` and checks against the sha256 in `cosmocc.mk`.
+To use another copy of cosmocc 5.0.0, set `COSMOCC` to its directory.
+
+```bash
+cmake -S standalone -B build/ape -DCMAKE_TOOLCHAIN_FILE=$PWD/cmake/cosmocc.cmake
+cmake --build build/ape
+sh ./build/ape/Greeter --help
+```
+
 ### Build and run test suite
 
 No hosted CI runs for this repository: run the tests on Linux, macOS and Windows before you push.
