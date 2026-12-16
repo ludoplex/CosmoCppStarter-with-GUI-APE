@@ -30,6 +30,9 @@ file(GLOB sources CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/source/*.cpp)
 add_executable(${PROJECT_NAME} ${sources})
 target_link_libraries(${PROJECT_NAME} doctest::doctest Greeter::Greeter)
 set_target_properties(${PROJECT_NAME} PROPERTIES CXX_STANDARD 17)
+if(COSMOCC)
+  target_compile_definitions(${PROJECT_NAME} PRIVATE DOCTEST_CONFIG_USE_STD_HEADERS)
+endif()
 
 # enable compiler warnings
 if(NOT TEST_INSTALLED_VERSION)
